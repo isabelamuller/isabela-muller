@@ -158,7 +158,7 @@ export default function Work() {
                 </p>
                 {selected.tech && (
                   <div className="mt-3 border-t border-black/20 pt-3">
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.08em] opacity-60">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] opacity-60">
                       {selected.tech.map((tech) => (
                         <span key={tech}>{tech}</span>
                       ))}

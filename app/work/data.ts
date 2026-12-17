@@ -7,6 +7,16 @@ export const experiences = [
     image: "/c2-dws.jpeg",
     description:
       "Currently working as a Senior Frontend Developer, working with Enterprise.",
+    tech: [
+      "React",
+      "SCSS",
+      "Redux",
+      "Adobe Experience Manager",
+      "Chromatic",
+      "Bitbucket",
+      "Figma",
+      "Storybook",
+    ],
   },
   {
     period: "Dec 2023 — Sep 2026",
