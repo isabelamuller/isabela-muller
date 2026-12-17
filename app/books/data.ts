@@ -93,7 +93,29 @@ export const books = [
     title: "O Terceiro Tira",
     author: "Flann O'Brien",
     year: "1967",
-    review: "",
+    review:
+      "I got this book on a trip to Gramado. We went to a random bookstore and I bought two random books, without knowing what they were about. This was such a great surprise! Unlike anything I've ever read, super crazy and fun. I found myself laughing out loud so many times. Fun read!!!!",
     height: 450,
+    stars: 4,
+  },
+  {
+    image: "/pinoquio.png",
+    title: "Pinoquio",
+    author: "Carlo Collodi",
+    year: "1883",
+    review:
+      "I don't think I've ever been a big fan of Pinocchio. I watched Guillermo del Toro's stop-motion adaptation and the man performed a miracle because the book's story is absolute crap.",
+    height: 450,
+    stars: 1.5,
+  },
+  {
+    image: "/order-phoenix.jpeg",
+    title: "Harry Potter and the Order of the Phoenix",
+    author: "J.K. Rowling",
+    year: "2003",
+    review:
+      "My favourite book in the HP series so far. I devoured it!! Umbridge actually made me angry while reading it, which rarely happens to me when reading a book. Although it's the longest book in the series, it never felt like a chore to read.",
+    height: 510,
+    stars: 5,
   },
 ];

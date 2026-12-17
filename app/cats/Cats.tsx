@@ -1,91 +1,82 @@
 "use client";
 
 import { BottomMenu } from "@/components/BottomMenu";
-import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { catPhotos, INITIAL_REPEAT_COUNT, REPEATS_PER_LOAD } from "./data";
+import { Postcard } from "@/components/Postcard";
 
 export default function Cats() {
-  const [repeatCount, setRepeatCount] = useState(INITIAL_REPEAT_COUNT);
-  const loadMoreTriggerRef = useRef<HTMLDivElement>(null);
-  const isAddingMoreRef = useRef(false);
-
-  const repeatedPhotos = useMemo(
-    () =>
-      Array.from({ length: repeatCount }, (_, repeatIndex) => {
-        const shiftedPhotos = catPhotos.map(
-          (_, photoIndex) =>
-            catPhotos[(photoIndex + repeatIndex) % catPhotos.length],
-        );
-        const photosForRepeat =
-          repeatIndex % 2 === 0 ? shiftedPhotos : [...shiftedPhotos].reverse();
-
-        return photosForRepeat.map((photo, photoIndex) => ({
-          ...photo,
-          repeatIndex,
-          photoIndex,
-        }));
-      }).flat(),
-    [repeatCount],
-  );
-
-  useEffect(() => {
-    const trigger = loadMoreTriggerRef.current;
-
-    if (!trigger) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || isAddingMoreRef.current) {
-          return;
-        }
-
-        isAddingMoreRef.current = true;
-        setRepeatCount((count) => count + REPEATS_PER_LOAD);
-
-        requestAnimationFrame(() => {
-          isAddingMoreRef.current = false;
-        });
-      },
-      { rootMargin: "1200px 0px", threshold: 0 },
-    );
-
-    observer.observe(trigger);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <main className="min-h-dvh bg-[#faf9f5] pb-24 font-quicksand">
-      <section className="mx-auto w-full max-w-[1500px] px-4 pb-10 pt-6 md:px-8 md:pt-20">
-        <header className="mb-8">
-          <h1 className="font-plinko text-[30px]">my cats</h1>
+    <main
+      className="relative min-h-dvh font-quicksand bg-cover bg-center"
+      style={{
+        backgroundImage: `
+          linear-gradient(
+            rgba(45, 25, 10, 0.12),
+            rgba(45, 25, 10, 0.12)
+          ),
+          url('/corkboard1.jpg')
+        `,
+      }}
+    >
+      <section className="mx-auto w-full max-w-[850px] px-8 pt-10 pb-32 md:pb-0 md:pt-16">
+        <header className="relative mb-14 w-fit max-w-full bg-[#faf9f5] px-6 py-4 mx-auto shadow-[3px_5px_10px_#00000035]">
+          <span
+            aria-hidden="true"
+            className="absolute -top-3 left-1/2
+              h-6 w-24 -translate-x-1/2 
+              bg-[#e9dbb5]/80
+              shadow-[0px_1px_2px_#00000015]"
+          />
+          <h1 className="font-plinko text-[30px] text-[#282828]">my cats</h1>
+          <p className="mt-2 text-xs">
+            click on a postcard to read what's on the back!
+          </p>
         </header>
-        <div className="columns-3 gap-2 md:gap-4 lg:columns-5">
-          {repeatedPhotos.map((photo, index) => (
-            <figure
-              key={`${photo.src}-${photo.repeatIndex}-${photo.photoIndex}`}
-              className="mb-2 break-inside-avoid md:mb-4"
-            >
-              <Image
-                src={photo.src}
-                alt=""
-                width={4032}
-                height={3024}
-                sizes="(max-width: 767px) 33vw, (max-width: 1279px) 25vw, 20vw"
-                loading={index < 6 ? "eager" : "lazy"}
-                className="block h-auto w-full select-none"
-                draggable={false}
-              />
-            </figure>
-          ))}
-        </div>
         <div
-          ref={loadMoreTriggerRef}
-          aria-hidden="true"
-          className="h-px w-full"
-        />
+          className="grid grid-cols-1 justify-items-center
+            gap-y-12 sm:grid-cols-2
+            sm:gap-x-16 md:gap-y-14"
+        >
+          <div className="relative w-full max-w-[300px] hover:z-30">
+            <Postcard
+              image="/nico3.jpeg"
+              name="Nico"
+              stamp="/nico-stamp.PNG"
+              description="Professional napper, full-time troublemaker and the love of my life."
+              pinColor="#c92b2b"
+            />
+          </div>
+          <div className="relative w-full max-w-[300px] hover:z-30">
+            <Postcard
+              image="/zeca-post.jpg"
+              name="Zeca"
+              stamp="/zeca-stamp.jpeg"
+              description="Another day, another nap."
+              pinColor="#315fa8"
+            />
+          </div>
+          <div className="relative w-full max-w-[300px] hover:z-30">
+            <Postcard
+              image="/mimo.jpg"
+              name="Mimo"
+              stamp="/mimo-stamp.jpeg"
+              description="A little postcard from my favourite boy."
+              pinColor="#d4a72c"
+              birthYear={2011}
+              deathYear={2024}
+            />
+          </div>
+          <div className="relative w-full max-w-[300px] hover:z-30">
+            <Postcard
+              image="/cookie.jpeg"
+              name="Cookie"
+              stamp="/cookie-stamp.jpeg"
+              description="A little postcard from my favourite boy."
+              pinColor="#d4a72c"
+              birthYear={2007}
+              deathYear={2025}
+            />
+          </div>
+        </div>
       </section>
       <BottomMenu />
     </main>

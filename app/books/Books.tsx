@@ -11,22 +11,57 @@ import { useTickSound } from "@/utils/useSound";
 export default function Books() {
   const [hoveredBook, setHoveredBook] = useState<number | null>(null);
   const [selectedBook, setSelectedBook] = useState<number | null>(null);
-  const closeTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  const hoveredBookRef = useRef<number | null>(null);
+  const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
+
   const playTick = useTickSound();
 
-  const handleMouseEnter = (index: number) => {
-    if (closeTimeout.current) {
-      clearTimeout(closeTimeout.current);
-    }
+  const handleBookHover = (index: number) => {
+    if (hoveredBookRef.current === index) return;
 
+    hoveredBookRef.current = index;
     setHoveredBook(index);
     playTick();
   };
 
-  const handleMouseLeave = () => {
-    closeTimeout.current = setTimeout(() => {
-      setHoveredBook(null);
-    }, 100);
+  const handleShelfPointerMove = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType !== "mouse") return;
+
+    const { clientX, clientY } = event;
+
+    if (
+      lastPointerPosition.current?.x === clientX &&
+      lastPointerPosition.current?.y === clientY
+    ) {
+      return;
+    }
+
+    lastPointerPosition.current = {
+      x: clientX,
+      y: clientY,
+    };
+
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const book = target.closest<HTMLElement>("[data-book-index]");
+
+    if (!book) return;
+
+    const index = Number(book.dataset.bookIndex);
+
+    handleBookHover(index);
+  };
+
+  const handleShelfPointerLeave = () => {
+    hoveredBookRef.current = null;
+    lastPointerPosition.current = null;
+
+    setHoveredBook(null);
   };
 
   const handleMobileBookClick = (index: number) => {
@@ -65,6 +100,7 @@ export default function Books() {
                       width={100}
                       height={100}
                       alt={book.title}
+                      loading={index < 4 ? "eager" : "lazy"}
                       className="h-[230px] w-auto object-contain"
                     />
                   </button>
@@ -89,7 +125,6 @@ export default function Books() {
               <div className="mt-3">
                 <h2 className="text-[20px] leading-[0.95]">{selected.title}</h2>
                 <p className="mt-2 text-sm">{selected.author}</p>
-
                 {selected.stars !== undefined && (
                   <BookRating rating={selected.stars} />
                 )}
@@ -102,70 +137,90 @@ export default function Books() {
             </div>
           )}
         </div>
-        <div className="relative left-1/2 hidden w-full -translate-x-1/2 px-2 md:block">
-          <div className="flex w-max items-end gap-1">
-            {books.map((book, index) => {
-              const isHovered = hoveredBook === index;
-              const isAfterHovered =
-                hoveredBook !== null && index > hoveredBook;
-              return (
-                <div
-                  key={book.title}
-                  className="relative shrink-0 transition-transform duration-300 ease-out"
-                  onMouseEnter={() => handleMouseEnter(index)}
-                  onMouseLeave={handleMouseLeave}
-                  style={{
-                    transform: isAfterHovered
-                      ? "translateX(290px)"
-                      : "translateX(0)",
-                  }}
-                >
-                  <Image
-                    src={book.image}
-                    width={100}
-                    height={100}
-                    alt={book.title}
-                    className="w-auto"
-                    style={{
-                      height: `clamp(280px, calc(100dvh - 300px), ${book.height}px)`,
-                    }}
-                  />
-                  {isHovered && (
-                    <div
-                      className="absolute left-full top-1/2 z-10 flex h-full w-[270px] -translate-y-1/2 flex-col overflow-hidden bg-[#fcfaf2] p-4"
-                      onMouseEnter={() => handleMouseEnter(index)}
-                      onMouseLeave={handleMouseLeave}
+        <div
+          className="relative left-1/2 hidden w-[calc(100vw-3rem)] max-w-[1200px] -translate-x-1/2 md:block"
+          onPointerMove={handleShelfPointerMove}
+          onPointerLeave={handleShelfPointerLeave}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              handleShelfPointerLeave();
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              handleShelfPointerLeave();
+            }
+          }}
+        >
+          <div className="overflow-x-auto overflow-y-hidden pb-2">
+            <div className="mx-auto flex w-max items-end gap-1">
+              {books.map((book, index) => {
+                const isHovered = hoveredBook === index;
+                return (
+                  <div key={book.title} className="flex shrink-0 items-stretch">
+                    <button
+                      type="button"
+                      data-book-index={index}
+                      aria-expanded={isHovered}
+                      aria-controls={`book-review-${index}`}
+                      onFocus={() => handleBookHover(index)}
+                      onClick={() => handleBookHover(index)}
+                      className="relative flex shrink-0 cursor-pointer items-end"
                     >
-                      <div className="shrink-0">
-                        <div className="flex items-start justify-between gap-4">
+                      <Image
+                        src={book.image}
+                        width={100}
+                        height={100}
+                        alt={book.title}
+                        loading="eager"
+                        draggable={false}
+                        className="block w-auto select-none"
+                        style={{
+                          height: `clamp(280px, calc(100dvh - 300px), ${book.height}px)`,
+                        }}
+                      />
+                    </button>
+                    <div
+                      aria-hidden={!isHovered}
+                      className={`relative shrink-0 overflow-hidden transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                        isHovered ? "w-[280px]" : "w-0"
+                      }`}
+                    >
+                      <div
+                        id={`book-review-${index}`}
+                        className={`absolute inset-y-0 left-2 flex w-[270px] flex-col overflow-hidden bg-[#fcfaf2] p-4 transition-opacity duration-300 motion-reduce:transition-none ${
+                          isHovered ? "opacity-100" : "opacity-0"
+                        }`}
+                      >
+                        <div className="shrink-0">
                           <span className="text-[11px] uppercase tracking-[0.15em]">
                             {book.year}
                           </span>
+                          <div className="mt-2">
+                            <h2 className="font-quicksand text-[20px] leading-[0.95]">
+                              {book.title}
+                            </h2>
+                            <p className="my-2 text-sm">{book.author}</p>
+                          </div>
                         </div>
-                        <div className="mt-2">
-                          <h2 className="font-quicksand text-[20px] leading-[0.95]">
-                            {book.title}
-                          </h2>
-                          <p className="my-2 text-sm">{book.author}</p>
-                        </div>
+                        {book.review && (
+                          <div className="min-h-0 flex-1 overflow-y-auto">
+                            <p className="text-sm leading-relaxed">
+                              {book.review}
+                            </p>
+                          </div>
+                        )}
+                        {book.stars !== undefined && (
+                          <div className="shrink-0">
+                            <BookRating rating={book.stars} />
+                          </div>
+                        )}
                       </div>
-                      {book.review && (
-                        <div className="min-h-0 flex-1 overflow-y-auto">
-                          <p className="text-sm leading-relaxed">
-                            {book.review}
-                          </p>
-                        </div>
-                      )}
-                      {book.stars !== undefined && (
-                        <div className="shrink-0">
-                          <BookRating rating={book.stars} />
-                        </div>
-                      )}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
         <BackButton />

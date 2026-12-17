@@ -171,8 +171,8 @@ export default function Work() {
         )}
         {activeTab === "freelance" && (
           <div className="flex flex-col gap-12">
-            {freelance.map((project) => (
-              <article className="bg-[#0301f4] text-white p-4">
+            {freelance.map((project, index) => (
+              <article key={index} className="bg-[#0301f4] text-white p-4">
                 <div className="md:mb-6 mb-3 flex items-end justify-between">
                   <span className="text-xs uppercase tracking-[0.1em]">
                     {project.period}
