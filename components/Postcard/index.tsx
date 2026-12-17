@@ -8,7 +8,6 @@ interface PostcardProps {
   name: string;
   description: string;
   rotation?: number;
-  pinColor?: string;
   stamp: string;
   birthYear?: number;
   deathYear?: number;
@@ -18,7 +17,6 @@ export const Postcard = ({
   image,
   name,
   description,
-  pinColor = "#c92b2b",
   stamp,
   birthYear,
   deathYear,
@@ -37,8 +35,8 @@ export const Postcard = ({
         className="absolute -top-2 left-1/2 -translate-x-1/2
           z-30 size-4 rounded-full pointer-events-none"
         style={{
-          background: `radial-gradient(circle at 30% 25%, #ffffff80, ${pinColor} 50%, #00000080)`,
-          backgroundColor: pinColor,
+          background: `radial-gradient(circle at 30% 25%, #ffffff80, #000000 50%, #00000080)`,
+          backgroundColor: "#000000",
           boxShadow: "3px 5px 5px #00000055",
         }}
       />

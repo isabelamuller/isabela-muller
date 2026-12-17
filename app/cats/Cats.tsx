@@ -49,21 +49,18 @@ export default function Cats() {
             name="Nico"
             stamp="/nico-stamp.PNG"
             description="Nico was found wandering the streets one day and hasn't left since. He's the sweetest cuddliest boy. Certified good boi :)"
-            pinColor="#c92b2b"
           />
           <Postcard
             image="/zeca-post.jpg"
             name="Zeca"
             stamp="/zeca-stamp.jpeg"
             description="Zeca was adopted from the pet shop across my building. He's super affectionate and loves playing with his annoying ball."
-            pinColor="#315fa8"
           />
           <Postcard
             image="/mimo.jpg"
             name="Mimo"
             stamp="/mimo-stamp.jpeg"
             description="Mimo was my childhood cat. We grew up together. He was super bossy and hated everyone. But he loved me and I loved him."
-            pinColor="#d4a72c"
             birthYear={2011}
             deathYear={2024}
           />
@@ -72,7 +69,6 @@ export default function Cats() {
             name="Cookie"
             stamp="/cookie-stamp.jpeg"
             description="Cookie lived with my grandparents on their farm. He was the first cat I truly loved. He was super talkative and somewhat philosophical. I miss him dearly."
-            pinColor="#419a33"
             birthYear={2007}
             deathYear={2025}
           />

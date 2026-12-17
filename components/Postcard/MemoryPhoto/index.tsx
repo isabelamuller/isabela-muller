@@ -4,14 +4,12 @@ interface MemoryPhotoProps {
   image: string;
   caption: string;
   className?: string;
-  pinColor?: string;
 }
 
 export const MemoryPhoto = ({
   image,
   caption,
   className = "",
-  pinColor = "#c92b2b",
 }: MemoryPhotoProps) => {
   return (
     <figure
@@ -25,8 +23,8 @@ export const MemoryPhoto = ({
           size-3 -translate-x-1/2 rounded-full
           pointer-events-none"
         style={{
-          background: `radial-gradient(circle at 30% 25%, #ffffff80, ${pinColor} 50%, #00000080)`,
-          backgroundColor: pinColor,
+          background: `radial-gradient(circle at 30% 25%, #ffffff80, #000000 50%, #00000080)`,
+          backgroundColor: "#000000",
           boxShadow: "3px 5px 5px #00000055",
         }}
       />
