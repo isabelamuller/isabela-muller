@@ -71,57 +71,82 @@ export const Postcard = ({
             </span>
           </span>
           <span
-            aria-hidden={!isFlipped}
             className="absolute inset-0 flex flex-col
               bg-[#fcf8ed] p-4 text-left
               shadow-[3px_6px_12px_#00000040]
               [transform:rotateY(180deg)]
               [backface-visibility:hidden]
               [-webkit-backface-visibility:hidden]"
+            style={{
+              backgroundImage: `
+                radial-gradient(
+                  ellipse at center,
+                  transparent 30%,
+                  rgba(160, 125, 70, 0.09) 100%
+                )
+              `,
+            }}
           >
             <span className="grid min-h-0 flex-1 grid-cols-[1.3fr_1fr]">
-              <span className="overflow-y-auto border-r border-[#c4b9a5] pr-3">
-                <span className="block text-lg">
+              <span className="min-w-0 overflow-y-auto border-r border-[#c4b9a5] pr-3">
+                <span className="block font-serif text-2xl italic leading-tight text-[#514438]">
                   {name} {isDeceased && "†"}
                 </span>
                 {birthYear !== undefined && (
-                  <span className="block text-[10px] tracking-wider opacity-60">
+                  <span className="mt-1 block text-[10px] tracking-wider opacity-60">
                     {birthYear}
                     {` — ${deathYear}`}
                   </span>
                 )}
-                <span className="mt-3 block text-xs leading-relaxed">
+                <span className="mt-3 block text-xs leading-relaxed text-[#514438]">
                   {description}
                 </span>
               </span>
-              <span className="flex flex-col items-end pl-3">
-                <span className="block w-[70px] h-[80px] shrink-0">
-                  <span className="relative block w-full h-full">
-                    <Image
-                      src={stamp}
-                      alt=""
-                      fill
-                      sizes="55px"
-                      className="object-cover"
-                      draggable={false}
+              <span className="flex min-w-0 flex-col items-end pl-3">
+                <span className="relative block h-[80px] w-[70px] shrink-0">
+                  <Image
+                    src={stamp}
+                    alt=""
+                    fill
+                    sizes="70px"
+                    className="object-contain"
+                    draggable={false}
+                  />
+                  <svg
+                    viewBox="0 0 120 70"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute
+                      -left-10 -bottom-10 w-[110px] -rotate-12
+                      opacity-50 mix-blend-multiply"
+                  >
+                    <g fill="none" stroke="#ea0f0f" strokeWidth="1">
+                      <circle cx="32" cy="35" r="29" />
+                      <circle cx="32" cy="35" r="25" />
+                    </g>
+                    <g fill="#ea0f0f" textAnchor="middle" fontFamily="serif">
+                      <text x="32" y="25" fontSize="8" letterSpacing="2">
+                        COOL
+                      </text>
+                      <text x="32" y="38" fontSize="12" letterSpacing="1">
+                        CAT
+                      </text>
+                      <text x="32" y="55" fontSize="12" letterSpacing="1">
+                        🐾
+                      </text>
+                    </g>
+                  </svg>
+                </span>
+                <span
+                  className="mt-auto mb-1 flex
+                  w-full flex-col gap-3 pt-3"
+                >
+                  {Array.from({ length: 4 }, (_, index) => (
+                    <span
+                      key={index}
+                      className="block w-full border-b border-[#c4b9a5]"
                     />
-                  </span>
+                  ))}
                 </span>
-                <span className="mt-auto block w-full text-[10px]">
-                  To: a cat lover
-                </span>
-                <span
-                  className="block h-5 w-full
-                  border-b border-[#c4b9a5]"
-                />
-                <span
-                  className="block h-5 w-full
-                  border-b border-[#c4b9a5]"
-                />
-                <span
-                  className="block h-5 w-full
-                  border-b border-[#c4b9a5]"
-                />
               </span>
             </span>
           </span>

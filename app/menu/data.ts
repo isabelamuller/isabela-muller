@@ -11,10 +11,10 @@ export const links = [
   {
     title: "contact",
     href: "/contact",
-    color: "#9b9697",
-    image: "/phone.gif",
-    width: 40,
-    height: 40,
+    color: "#a10d0d",
+    image: "/PHONE07.ICO",
+    width: 30,
+    height: 30,
     position: "left-[18%] top-[23%]",
   },
   {
@@ -56,7 +56,7 @@ export const links = [
   {
     title: "leave a note",
     href: "/leave-a-note",
-    color: "#9b372f",
+    color: "#a0a0a0",
     image: "/mail.gif",
     width: 25,
     height: 25,

@@ -65,11 +65,10 @@ export const AboutMe = () => {
         </p>
         <BackButton />
         <div
-          aria-hidden={!showBabyMe}
           className={`
-    relative mx-auto w-[200px]
-    xl:absolute xl:top-20 xl:right-[-240px]
-    xl:mt-0 xl:w-[300px]
+    mx-auto w-[258px] top-27 left-13
+    absolute md:top-20 md:right-[-840px]
+    md:mt-0 md:w-[300px]
     z-50 pointer-events-none
     ${showBabyMe ? "block" : "hidden"}
   `}
