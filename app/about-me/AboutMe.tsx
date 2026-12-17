@@ -87,7 +87,7 @@ export const AboutMe = () => {
         </div>
       </section>
       <Image
-        className="absolute md:bottom-5 bottom-13 left-1/2 -translate-x-1/2 w-[330px] h-auto"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 w-[330px] h-auto"
         src={crowdGif}
         style={{
           aspectRatio: `${crowdGif.width} / ${crowdGif.height}`,
